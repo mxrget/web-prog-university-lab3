@@ -9,6 +9,7 @@
     <link rel="stylesheet" href="css/style.css">
     <script src="js/data.js" defer></script>
     <script src="js/game.js" defer></script>
+    <script src="js/storage.js" defer></script>
     <script src="js/main.js" defer></script>
 </head>
 <body>
@@ -24,14 +25,23 @@
         <p class="game-description">Соединяйте одинаковые плитки и набирайте очки.</p>
 
         <div class="game-actions">
-            <button type="button" id="new-game" disabled>Новая игра</button>
+            <button type="button" id="new-game">Новая игра</button>
             <button type="button" id="undo" disabled>Отменить ход</button>
             <button type="button" id="records" disabled>Рекорды</button>
         </div>
 
-        <div id="board" class="board" aria-label="Игровое поле 4 на 4"></div>
+        <div class="board-container">
+            <div id="board" class="board" aria-label="Игровое поле 4 на 4"></div>
+            <section id="game-over" class="game-over" aria-labelledby="game-over-title" hidden>
+                <h2 id="game-over-title">Игра окончена</h2>
+                <p>Свободных ходов больше нет.</p>
+                <p>Ваш результат: <span id="final-score">0</span></p>
+                <button type="button" id="restart">Начать заново</button>
+            </section>
+        </div>
 
         <p class="instructions">Управление - стрелки на клавиатуре.</p>
+        <p id="storage-message" class="storage-message" role="status" hidden>Не удалось сохранить партию в браузере. При обновлении страницы прогресс может потеряться.</p>
         <noscript>Для игры нужно включить JavaScript в браузере.</noscript>
     </main>
 </body>

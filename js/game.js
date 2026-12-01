@@ -88,3 +88,21 @@ function moveBoard(board, direction) {
     const changed = JSON.stringify(board) !== JSON.stringify(newBoard);
     return { board: newBoard, score: earnedScore, changed: changed };
 }
+
+function hasAvailableMoves(board) {
+    for (let row = 0; row < GAME_SETTINGS.size; row++) {
+        for (let column = 0; column < GAME_SETTINGS.size; column++) {
+            const value = board[row][column];
+            if (value === 0) {
+                return true;
+            }
+            if (column + 1 < GAME_SETTINGS.size && value === board[row][column + 1]) {
+                return true;
+            }
+            if (row + 1 < GAME_SETTINGS.size && value === board[row + 1][column]) {
+                return true;
+            }
+        }
+    }
+    return false;
+}

@@ -2,7 +2,8 @@ const GAME_SETTINGS = {
     size: 4,
     startTiles: 2,
     tilesPerMove: 1,
-    tileValues: [2, 4]
+    tileValues: [2, 4],
+    storageKey: "2048-game"
 };
 
 const KEY_DIRECTIONS = {
