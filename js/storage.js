@@ -41,8 +41,43 @@ function loadGame() {
         if (!isValidGameState(state.previousState) || !hasAvailableMoves(state.previousState.board)) {
             state.previousState = null;
         }
+        state.resultSaved = state.resultSaved === true;
+        state.gameId = typeof state.gameId === "string" ? state.gameId : null;
         return state;
     } catch {
         return null;
+    }
+}
+
+function sortRecords(records) {
+    return records.slice().sort(function (first, second) {
+        return second.score - first.score || new Date(first.date) - new Date(second.date);
+    }).slice(0, GAME_SETTINGS.recordLimit);
+}
+
+function loadRecords() {
+    try {
+        const records = JSON.parse(localStorage.getItem(GAME_SETTINGS.recordsKey));
+        if (!Array.isArray(records)) {
+            return [];
+        }
+        return sortRecords(records.filter(function (record) {
+            return record && typeof record.name === "string" && record.name.trim().length > 0 &&
+                record.name.length <= GAME_SETTINGS.nameLimit &&
+                Number.isSafeInteger(record.score) && record.score >= 0 &&
+                typeof record.date === "string" && Number.isFinite(Date.parse(record.date)) &&
+                typeof record.gameId === "string";
+        }));
+    } catch {
+        return [];
+    }
+}
+
+function saveRecords(records) {
+    try {
+        localStorage.setItem(GAME_SETTINGS.recordsKey, JSON.stringify(sortRecords(records)));
+        return true;
+    } catch {
+        return false;
     }
 }

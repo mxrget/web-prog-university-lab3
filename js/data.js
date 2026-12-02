@@ -3,7 +3,11 @@ const GAME_SETTINGS = {
     startTiles: 2,
     tilesPerMove: 1,
     tileValues: [2, 4],
-    storageKey: "2048-game"
+    storageKey: "2048-game",
+    recordsKey: "2048-records",
+    recordLimit: 10,
+    nameLimit: 20,
+    moveDuration: 160
 };
 
 const KEY_DIRECTIONS = {

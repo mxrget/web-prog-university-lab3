@@ -10,6 +10,7 @@
     <script src="js/data.js" defer></script>
     <script src="js/game.js" defer></script>
     <script src="js/storage.js" defer></script>
+    <script src="js/view.js" defer></script>
     <script src="js/main.js" defer></script>
 </head>
 <body>
@@ -21,28 +22,53 @@
                 <span id="score" class="score-value" aria-live="polite">0</span>
             </div>
         </header>
-
         <p class="game-description">Соединяйте одинаковые плитки и набирайте очки.</p>
-
         <div class="game-actions">
             <button type="button" id="new-game">Новая игра</button>
             <button type="button" id="undo" disabled>Отменить ход</button>
-            <button type="button" id="records" disabled>Рекорды</button>
+            <button type="button" id="records">Рекорды</button>
         </div>
-
-        <div class="board-container">
+        <div id="board-container" class="board-container">
             <div id="board" class="board" aria-label="Игровое поле 4 на 4"></div>
+            <div id="animation-layer" class="animation-layer" aria-hidden="true"></div>
             <section id="game-over" class="game-over" aria-labelledby="game-over-title" hidden>
                 <h2 id="game-over-title">Игра окончена</h2>
                 <p>Свободных ходов больше нет.</p>
                 <p>Ваш результат: <span id="final-score">0</span></p>
+                <form id="record-form" class="record-form">
+                    <label for="player-name">Ваше имя</label>
+                    <input id="player-name" name="name" autocomplete="nickname" required>
+                    <button type="submit">Сохранить результат</button>
+                </form>
+                <p id="result-message" role="status"></p>
                 <button type="button" id="restart">Начать заново</button>
             </section>
         </div>
-
-        <p class="instructions">Управление - стрелки на клавиатуре.</p>
+        <div id="mobile-controls" class="mobile-controls" aria-label="Управление игрой" hidden>
+            <button type="button" class="control-up" data-direction="up">Вверх</button>
+            <button type="button" class="control-left" data-direction="left">Влево</button>
+            <button type="button" class="control-down" data-direction="down">Вниз</button>
+            <button type="button" class="control-right" data-direction="right">Вправо</button>
+        </div>
+        <p class="instructions"><span class="keyboard-hint">Управление - стрелки на клавиатуре.</span><span class="touch-hint">Используйте кнопки под полем.</span></p>
         <p id="storage-message" class="storage-message" role="status" hidden>Не удалось сохранить партию в браузере. При обновлении страницы прогресс может потеряться.</p>
         <noscript>Для игры нужно включить JavaScript в браузере.</noscript>
     </main>
+    <dialog id="records-dialog" class="records-dialog" aria-labelledby="records-title">
+        <div class="records-header">
+            <h2 id="records-title">Таблица рекордов</h2>
+            <button type="button" id="close-records">Закрыть</button>
+        </div>
+        <p>Лучшие 10 результатов в этом браузере.</p>
+        <p id="empty-records">Рекордов пока нет.</p>
+        <div id="records-table-wrap" class="records-table-wrap" hidden>
+            <table>
+                <thead>
+                    <tr><th scope="col">Имя</th><th scope="col">Очки</th><th scope="col">Дата</th></tr>
+                </thead>
+                <tbody id="records-body"></tbody>
+            </table>
+        </div>
+    </dialog>
 </body>
 </html>
